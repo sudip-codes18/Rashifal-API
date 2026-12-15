@@ -20,8 +20,47 @@ Returns the horoscope data.
 *   **Method:** `GET`
 *   **Success Response:** `200 OK`
 
-**Example Request (React / Fetch):**
-```javascript
-fetch('https://rashifal-api-flax.vercel.app/api/rashifal')
-  .then(response => response.json())
-  .then(data => console.log(data));
+*how to fetch the api stepwise step as down in this ⬇️⬇️*
+
+step -1: make memory by using usestate & useeffect 
+step 2: use that state like import {usestate , useeffect} from 'react'
+*_now all stepwise step just copy the code below _*
+
+### Step 1: Import useState and useEffect
+
+```jsx
+import { useState, useEffect } from 'react';
+
+function App() {
+  const [data, setdata] = useState([]);
+  const [loading, setloading] = useState(true);
+
+  useEffect(() => {
+    fetch("https://rashifal-api-flax.vercel.app/api/rashifal")
+      .then((response) => response.json())
+      .then((data) => {
+        setdata(data);
+        setloading(false);
+      });
+  }, []);
+
+  if (loading) {
+    return <h1>Loading...</h1>;
+  }
+
+  return (
+    <div>
+      <h1>Rashifal Data</h1>
+
+      {data.map((user) => (
+        <div key={user.id}>
+          <h1>{user.zodiac}</h1>
+          <p>{user.prediction}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default App;
+```
